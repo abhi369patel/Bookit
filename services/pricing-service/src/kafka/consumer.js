@@ -16,11 +16,19 @@ export const startConsumer = async () => {
       const data = JSON.parse(message.value.toString());
 
       if (topic === "flight-events" && data.type === "flight_created") {
+
+        console.log("\nFLIGHT CREATED EVENT RECEIVED");
+        console.log("Flight ID:", data.flightId);
+        console.log("Base Price:", data.basePrice);
+        console.log("Total Seats:", data.seatsTotal);
+        console.log("======================================================\n");
+
         const newPrice = await Price.create({
           flightId: data.flightId,
-          basePrice: data.basePrice ? data.basePrice : 3000,
-          currentPrice: data.basePrice ? data.basePrice : 3000,
-          seatsTotal: data.seatsTotal ?? 150,
+          basePrice: data.basePrice,
+          currentPrice: data.basePrice,
+          seatsTotal: data.seatsTotal,   // ✅ direct from event
+          seatsBooked: 0
         });
 
         await setCache(`price:${data.flightId}`, newPrice);

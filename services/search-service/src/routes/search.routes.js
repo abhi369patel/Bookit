@@ -1,9 +1,8 @@
-import { Router } from "express";
+import express from "express";
+import { searchFlights } from "../controllers/search.controller.js";
 
-const router = Router();
+const router = express.Router();
 
-router.get("/", (req, res) => {
-  res.json({ message: "Service working!" });
-});
+router.get("/search", searchFlights);
 
 export default router;
