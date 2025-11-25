@@ -69,4 +69,17 @@ router.post("/login", async (req, res) => {
   }
 });
 
+
+router.post("/getUserByEmail", async (req, res) => {
+  try {
+    const { email } = req.body;
+    const user = await User.findOne({ email });
+
+    res.json({ user });
+
+  } catch (err) {
+    res.status(500).json({ message: "Error fetching user" });
+  }
+});
+
 export default router;

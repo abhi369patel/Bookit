@@ -31,3 +31,15 @@ FOR CREATE FLIGHTS:
   "basePrice": 4500,
   "totalSeats": 200
 }
+
+
+
+db.users.insertOne({
+  firstName: "Admin",
+  lastName: "Account",
+  email: "admin@system.com",
+  password: "$2a$10$9fUfFnL1hvczCmDnFr7f8uH7hlj5bt1049o5KzhzbaXaUgS0RsyaK",
+  role: "admin"
+})
+
+
