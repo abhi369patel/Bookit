@@ -12,9 +12,11 @@
 
 import Booking from "../models/Booking.js";
 import { getReservation } from "./reservationHelper.js";
+import { sendEvent } from "../kafka/producer.js";
+
 
 export const startSweeper = (ttlSeconds) => {
-  const intervalMs = 60 * 1000; 
+  const intervalMs = 60 * 1000;
 
   console.log(`[Sweeper] Starting sweeper... interval = ${intervalMs / 1000}s`);
 
@@ -41,6 +43,12 @@ export const startSweeper = (ttlSeconds) => {
           booking.status = "CANCELLED";
           booking.updatedAt = new Date();
           await booking.save();
+
+          await sendEvent("reservation-events", {
+            type: "reservation_expired",
+            bookingId: bookingId
+          });
+
 
           console.log(`[Sweeper] Auto-CANCELLED booking ${bookingId} (reservation expired)`);
         }
