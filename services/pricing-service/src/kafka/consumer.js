@@ -38,7 +38,7 @@ export const startConsumer = async () => {
         const doc = await Price.findOne({ flightId: data.flightId });
         if (!doc) return;
 
-        doc.seatsBooked += 1;
+        doc.seatsBooked += data.seatsBooked;
         doc.currentPrice = calculateDynamicPrice(doc);
         await doc.save();
 

@@ -1,0 +1,239 @@
+.search-results-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 70px);
+}
+
+.search-header {
+    margin-bottom: 2rem;
+}
+
+.search-header h1 {
+    font-size: 2rem;
+    color: #1F2937;
+    margin-bottom: 0.5rem;
+}
+
+.search-info {
+    color: #6B7280;
+    font-size: 1.1rem;
+}
+
+.loading {
+    text-align: center;
+    padding: 4rem;
+    font-size: 1.2rem;
+    color: #6B7280;
+}
+
+.no-flights {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.no-flights h2 {
+    font-size: 1.5rem;
+    color: #1F2937;
+    margin-bottom: 1rem;
+}
+
+.no-flights p {
+    color: #6B7280;
+    margin-bottom: 2rem;
+}
+
+.btn-back {
+    background: #3B82F6;
+    color: white;
+    border: none;
+    padding: 0.875rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-back:hover {
+    background: #2563EB;
+    transform: translateY(-2px);
+}
+
+.flights-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.flight-result-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.flight-result-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border-color: #0EA5E9;
+    transform: translateY(-2px);
+}
+
+.flight-main-info {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    flex: 1;
+}
+
+.flight-number {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.label {
+    font-size: 0.75rem;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1E40AF;
+}
+
+.flight-route-info {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex: 1;
+}
+
+.route-time {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.city {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1F2937;
+}
+
+.time {
+    font-size: 0.95rem;
+    color: #6B7280;
+}
+
+.route-visual {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.route-line {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, #E5E7EB, #0EA5E9, #E5E7EB);
+}
+
+.route-icon {
+    position: relative;
+    font-size: 1.5rem;
+    background: white;
+    padding: 0 0.5rem;
+}
+
+.flight-date {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.flight-booking-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.price-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.2rem;
+}
+
+.price-label {
+    font-size: 0.75rem;
+    color: #6B7280;
+    text-transform: uppercase;
+}
+
+.price-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #F97316;
+}
+
+.price-note {
+    font-size: 0.8rem;
+    color: #9CA3AF;
+}
+
+.btn-book {
+    background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+    color: white;
+    border: none;
+    padding: 0.875rem 2.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.btn-book:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+}
+
+@media (max-width: 968px) {
+    .flight-result-card {
+        flex-direction: column;
+        gap: 2rem;
+        align-items: stretch;
+    }
+
+    .flight-main-info {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .flight-booking-info {
+        align-items: stretch;
+    }
+
+    .price-info {
+        align-items: center;
+    }
+
+    .btn-book {
+        width: 100%;
+    }
+}

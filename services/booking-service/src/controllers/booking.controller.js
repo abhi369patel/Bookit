@@ -100,12 +100,26 @@ export const confirmBooking = async (req, res) => {
     });
 
     //Emit seat_booked event so pricing service will update seatsBooked & recalc price
-    await sendEvent("booking-events", {
-      type: "seat_booked",
-      flightId: reservation.flightId,
-      seatsBooked: reservation.seats,
-      bookingId
-    });
+    try {
+      await sendEvent("booking-events", {
+        type: "seat_booked",
+        flightId: reservation.flightId,
+        seatsBooked: reservation.seats,
+        bookingId
+      });
+    } catch (kafkaErr) {
+      console.warn("Kafka event failed, updating pricing manually:", kafkaErr.message);
+
+      // Manual fallback: Update pricing service directly via HTTP
+      try {
+        await axios.post(`${PRICING_URL}/api/pricing/update-seats`, {
+          flightId: reservation.flightId,
+          seatsBooked: reservation.seats
+        });
+      } catch (pricingErr) {
+        console.error("Manual pricing update also failed:", pricingErr.message);
+      }
+    }
 
     //Remove reservation key
     await removeReservation(bookingId);
@@ -130,4 +144,25 @@ export const confirmBookingTest = async (req, res) => {
 
   req.body.paymentRef = `TEST-${Date.now()}`;
   return confirmBooking(req, res);
+};
+
+//  * GET /api/bookings/user/:userId
+//  * Fetch all bookings for a specific user
+export const getUserBookings = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    if (!userId) {
+      return res.status(400).json({ message: "Missing userId" });
+    }
+
+    // Find all bookings for this user, sorted by creation date (newest first)
+    const bookings = await Booking.find({ userId: String(userId) })
+      .sort({ createdAt: -1 });
+
+    return res.json({ bookings });
+
+  } catch (err) {
+    console.error("Get User Bookings Error:", err.message || err);
+    return res.status(500).json({ message: "Failed to fetch bookings" });
+  }
 };
